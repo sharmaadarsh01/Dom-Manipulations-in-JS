@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation</title>
+    <style>
+        div {
+            background-color: aqua;
+            border: 4px solid blue;
+            height: 100px;
+            width: 100px;
+            margin-top: 10px;
+        }
+
+        .highlight {
+            background-color: yellow;
+            color: rgb(178, 135, 135);
+            font-weight: bold;
+        }
+
+        /* Light and dark mode styles */
+        .day-mode {
+            background-color: white;
+            color: black;
+        }
+
+        .night-mode {
+            background-color: black;
+            color: white;
+        }
+
+        .btn-day {
+            background-color: #f0c420;
+            color: #000;
+        }
+
+        .btn-night {
+            background-color: #333;
+            color: #fff;
+        }
+
+           img {
+      width: 200px;
+      border: 2px solid black;
+    }
+    </style>
+</head>
+<body class="day-mode">
+    <h1>DOM Manipulation</h1>
+    <h4>Add or remove Element</h4>
+
+    <button onclick="addBox()">Add Box</button>
+    <button onclick="removeBox()">Remove Box</button>
+
+    <br><br>
+
+    <h2 id="text">DOM Manipulation using classes</h2>
+    <button onclick="addHighlight()">Add Highlight</button>
+    <button onclick="removeHighlight()">Remove Highlight</button>
+    <button onclick="toggleHighlight()">Toggle Highlight</button>
+    <button onclick="checkHighlight()">Check Highlight</button>
+
+    <br><br>
+
+    <button class="btn-night" onclick="darkmode()">Dark Mode</button>
+    <button class="btn-day" onclick="light()">Day Mode</button>
+
+
+    <h2>Attribute Manipulation</h2>
+
+  <img id="myImage" src="https://via.placeholder.com/200" alt="Placeholder Image">
+
+  <br><br>
+
+  <button onclick="changeImage()">Change Image</button>
+  <button onclick="showSrc()">Show Image Source</button>
+  <button onclick="removeAlt()">Remove Alt Attribute</button>
+  <button onclick="checkAlt()">Check Alt Attribute</button>
+
+    <script>
+     const img = document.querySelector("#myImage");
+
+    // Change the image source
+    function changeImage() {
+      img.setAttribute("src", "https://via.placeholder.com/200/ff0000");
+      img.setAttribute("alt", "Red Placeholder Image");
+      alert("Image and alt changed!");
+    }
+
+    // Show current image source
+    function showSrc() {
+      const srcValue = img.getAttribute("src");
+      alert("Current image source: " + srcValue);
+    }
+
+    // Remove alt attribute
+    function removeAlt() {
+      img.removeAttribute("alt");
+      alert("Alt attribute removed!");
+    }
+
+    // Check if alt attribute exists
+    function checkAlt() {
+      if (img.hasAttribute("alt")) {
+        alert("Alt attribute exists!");
+      } else {
+        alert("Alt attribute does NOT exist!");
+      }
+    }
+
+
+
+
+
+
+        let text = document.querySelector("#text");
+
+        // Highlight functions
+        function addHighlight() {
+            text.classList.add("highlight");
+        }
+
+        function removeHighlight() {
+            text.classList.remove("highlight");
+        }
+
+        function toggleHighlight() {
+            text.classList.toggle("highlight");
+        }
+
+        function checkHighlight() {
+            if (text.classList.contains("highlight")) {
+                alert("Highlight class applied!");
+            } else {
+                alert("Highlight class not applied!");
+            }
+        }
+
+        // Add or remove boxes
+        function addBox() {
+            const b = document.querySelector("body");
+            const mydiv = document.createElement("div");
+            b.appendChild(mydiv);
+        }
+
+        function removeBox() {
+            const b = document.querySelector("body");
+            const divItem = document.querySelector("div");
+            if (divItem) {
+                b.removeChild(divItem);
+            } else {
+                alert("No box to remove!");
+            }
+        }
+
+        // Dark & Light mode
+        function darkmode() {
+            document.body.classList.remove("day-mode");
+            document.body.classList.add("night-mode");
+        }
+
+        function light() {
+            document.body.classList.remove("night-mode");
+            document.body.classList.add("day-mode");
+        }
+    </script>
+</body>
+</html>
